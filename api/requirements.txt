@@ -1,0 +1,10 @@
+# Mismas versiones que el entorno de entrenamiento: un modelo serializado con otra versión puede fallar.
+mlflow==3.18.0
+scikit-learn==1.9.1
+pandas==3.1.0
+numpy==2.5.4
+skops==0.16.0
+cloudpickle==3.1.2
+fastapi==0.165.0
+uvicorn==0.54.0
+pydantic==2.14.4

@@ -5,3 +5,22 @@ __pycache__/
 data/interim/*
 data/processed/*
 !data/**/.gitkeep
+
+# Secretos locales de Docker Compose
+.env
+
+# Modelos exportados del registro (se regeneran con serving/export_models.py)
+serving/models/
+
+# Copia de la base de datos y artefactos de MLflow para la imagen (se regenera con deploy/snapshot.sh)
+deploy/snapshot/
+
+# Terraform: el estado y las variables contienen la contraseña en claro
+deploy/terraform/.terraform/
+deploy/terraform/*.tfstate
+deploy/terraform/*.tfstate.*
+deploy/terraform/*.tfvars
+!deploy/terraform/*.tfvars.example
+
+# Notas
+notas.*.md

@@ -1,0 +1,45 @@
+name: animal-shelter-mlops
+
+services:
+  mlflow:
+    build: ./mlflow
+    image: animal-shelter/mlflow:3.18.0
+    restart: unless-stopped
+    command: >
+      mlflow server
+      --host 0.0.0.0
+      --port 5000
+      --backend-store-uri sqlite:////mlflow/data/mlflow.db
+      --serve-artifacts
+      --artifacts-destination /mlflow/data/artifacts
+    volumes:
+      - mlflow_data:/mlflow/data
+    ports:
+      - "127.0.0.1:5001:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # API de inferencia. Perfil aparte: necesita los modelos exportados en serving/models/ antes de arrancar.
+  #   docker compose --profile serving up -d --build api
+  api:
+    profiles: ["serving"]
+    build: ./api
+    image: animal-shelter/api:dev
+    restart: unless-stopped
+    volumes:
+      - ./serving/models:/models:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mlflow_data:

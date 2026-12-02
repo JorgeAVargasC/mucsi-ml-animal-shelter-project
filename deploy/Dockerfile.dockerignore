@@ -1,0 +1,8 @@
+# Solo entra en la imagen lo estrictamente necesario (nada de datos, notebooks ni .venv).
+*
+!api/requirements.txt
+!api/main.py
+!serving/models
+!deploy/snapshot
+!deploy/nginx.conf
+!deploy/start.sh

@@ -1,0 +1,11 @@
+# Copia este archivo a terraform.tfvars y rellénalo. terraform.tfvars NO se sube a Git (contiene la contraseña).
+subscription_id   = "00000000-0000-0000-0000-000000000000"
+image             = "ghcr.io/<tu-usuario>/animal-shelter-app:1"
+tracking_user     = "shelter"
+tracking_password = "cambia-esto"
+
+# Opcionales
+# location      = "westeurope"
+# budget_email  = "tu-correo@ejemplo.com"
+# budget_amount = 5
+# cors_allowed_origins = ["https://mucsi-animal-shelter.vercel.app", "http://localhost:5173"]
