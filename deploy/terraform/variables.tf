@@ -54,3 +54,9 @@ variable "budget_amount" {
   type        = number
   default     = 5
 }
+
+variable "cors_allowed_origins" {
+  description = "Orígenes (frontends) que pueden llamar a la API desde el navegador."
+  type        = list(string)
+  default     = ["https://mucsi-animal-shelter.vercel.app"]
+}

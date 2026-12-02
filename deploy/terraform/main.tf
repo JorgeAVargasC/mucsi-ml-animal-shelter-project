@@ -98,6 +98,16 @@ resource "azurerm_container_app" "main" {
       latest_revision = true
       percentage      = 100
     }
+
+    # CORS en el ingress de Azure: responde a las peticiones OPTIONS (preflight) antes de llegar a Nginx,
+    # que las rechazaría con 401 por el login, y añade las cabeceras CORS a las respuestas.
+    cors {
+      allowed_origins           = var.cors_allowed_origins
+      allowed_methods           = ["GET", "POST", "OPTIONS"]
+      allowed_headers           = ["Content-Type", "Authorization"]
+      allow_credentials_enabled = true
+      max_age_in_seconds        = 3600
+    }
   }
 }
 

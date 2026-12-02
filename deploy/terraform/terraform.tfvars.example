@@ -8,3 +8,4 @@ tracking_password = "cambia-esto"
 # location      = "westeurope"
 # budget_email  = "tu-correo@ejemplo.com"
 # budget_amount = 5
+# cors_allowed_origins = ["https://mucsi-animal-shelter.vercel.app", "http://localhost:5173"]
