@@ -101,8 +101,13 @@ resource "azurerm_container_app" "main" {
 
     # CORS en el ingress de Azure: responde a las peticiones OPTIONS (preflight) antes de llegar a Nginx,
     # que las rechazaría con 401 por el login, y añade las cabeceras CORS a las respuestas.
+    # Incluye el propio dominio de la app: el ingress rechaza (403) cualquier petición con credenciales
+    # cuyo Origin no esté en la lista, y la UI de MLflow envía Origin en sus POST (p. ej. runs/search).
     cors {
-      allowed_origins           = var.cors_allowed_origins
+      allowed_origins = distinct(concat(
+        ["https://${var.name}.${azurerm_container_app_environment.main.default_domain}"],
+        var.cors_allowed_origins,
+      ))
       allowed_methods           = ["GET", "POST", "OPTIONS"]
       allowed_headers           = ["Content-Type", "Authorization"]
       allow_credentials_enabled = true
